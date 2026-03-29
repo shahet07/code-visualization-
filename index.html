@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Code Orbit Visualizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero panel">
+        <div class="hero-copy">
+          <p class="eyebrow">Simple code view</p>
+          <h1>Paste code. See what each line is doing.</h1>
+          <p class="lede">
+            This app breaks code into small pieces. It shows the shape of the code and explains each line in very
+            simple words.
+          </p>
+          <div class="hero-actions">
+            <button class="primary-btn" type="button" data-sample="javascript">Load JavaScript sample</button>
+            <button class="ghost-btn" type="button" data-sample="python">Load Python sample</button>
+            <button class="ghost-btn" type="button" data-sample="react">Load React sample</button>
+          </div>
+        </div>
+
+        <div class="hero-summary">
+          <div class="summary-card">
+            <p class="summary-label">How it helps</p>
+            <ul class="summary-list">
+              <li>Shows the big path of the code</li>
+              <li>Shows which lines are inside other lines</li>
+              <li>Tells you what each line is trying to do</li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="panel input-panel">
+          <div class="section-heading">
+            <p class="kicker">Input</p>
+            <h2>Paste your code</h2>
+          </div>
+
+          <label class="field">
+            <span>Code snippet</span>
+            <textarea
+              id="codeInput"
+              rows="20"
+              spellcheck="false"
+              placeholder="Paste JavaScript, Python, or similar code here..."
+            ></textarea>
+          </label>
+
+          <div class="control-row">
+            <button id="visualizeBtn" class="primary-btn" type="button">Explain my code</button>
+            <button id="clearBtn" class="ghost-btn" type="button">Clear</button>
+          </div>
+
+          <article class="code-panel">
+            <p class="console-label">Line helper</p>
+            <div id="codeViewer" class="code-viewer">
+              <div class="code-empty">Your code lines will show up here. Move your mouse over a line to see what it does.</div>
+            </div>
+          </article>
+
+          <div class="tips-card">
+            <p class="console-label">Tip</p>
+            <p>
+              This works best when the code is neatly spaced. The app is trying to explain the shape and purpose of the
+              code, not compile it.
+            </p>
+          </div>
+        </section>
+
+        <section class="panel scene-panel">
+          <div class="section-heading">
+            <p class="kicker">Visual map</p>
+            <h2>Code shape</h2>
+          </div>
+
+          <div class="scene-controls">
+            <label class="slider-field">
+              <span>Rotate X</span>
+              <input id="rotateX" type="range" min="-28" max="28" value="14" />
+            </label>
+            <label class="slider-field">
+              <span>Rotate Y</span>
+              <input id="rotateY" type="range" min="-38" max="38" value="-18" />
+            </label>
+          </div>
+
+          <div class="scene-frame">
+            <canvas id="sceneCanvas" class="scene-canvas"></canvas>
+            <div id="sceneHint" class="scene-hint">Drag to rotate. Hover a block to inspect it.</div>
+          </div>
+
+          <div id="legend" class="legend"></div>
+        </section>
+
+        <section class="panel insight-panel">
+          <div class="section-heading">
+            <p class="kicker">Easy explanation</p>
+            <h2>What it means</h2>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card">
+              <p class="metric-label">Code type</p>
+              <p id="languageGuess" class="metric-value">Waiting</p>
+            </article>
+            <article class="metric-card">
+              <p class="metric-label">Parts found</p>
+              <p id="nodeCount" class="metric-value">0</p>
+            </article>
+            <article class="metric-card">
+              <p class="metric-label">Deepest level</p>
+              <p id="maxDepth" class="metric-value">0</p>
+            </article>
+            <article class="metric-card">
+              <p class="metric-label">Main idea</p>
+              <p id="mainPattern" class="metric-value">None yet</p>
+            </article>
+          </div>
+
+          <article class="console-card">
+            <p class="console-label">Simple summary</p>
+            <div id="overviewOutput" class="console-output">
+              Add code and press “Explain my code” to get a simple breakdown.
+            </div>
+          </article>
+
+          <article class="console-card">
+            <p class="console-label">Step by step</p>
+            <div id="flowOutput" class="console-output">The code steps will appear here.</div>
+          </article>
+
+          <article class="console-card detail-card">
+            <p class="console-label">Line meaning</p>
+            <div id="detailOutput" class="console-output">Click or hover to see a simple explanation here.</div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
